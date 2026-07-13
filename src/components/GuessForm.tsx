@@ -1,6 +1,7 @@
 import { m } from 'framer-motion'
 import { useState, type FormEvent } from 'react'
 import type { RoundResult } from '../api/types'
+import { isRatingValid } from '../utils/scoring'
 
 interface GuessFormProps {
   /** When set, the round is revealed: inputs lock and correctness shows. */
@@ -18,12 +19,19 @@ export default function GuessForm({ result, onSubmit }: GuessFormProps) {
   const [name, setName] = useState('')
   const [title, setTitle] = useState('')
   const [rating, setRating] = useState('')
+  const [ratingError, setRatingError] = useState(false)
   const revealed = Boolean(result)
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
     if (revealed) return
-    onSubmit({ name, title, rating })
+    // The rating must be blank or a 1–10 number; block submission otherwise.
+    if (!isRatingValid(rating)) {
+      setRatingError(true)
+      return
+    }
+    // Trim text fields so stray whitespace can't cause a mismatch.
+    onSubmit({ name: name.trim(), title: title.trim(), rating: rating.trim() })
   }
 
   return (
@@ -68,14 +76,24 @@ export default function GuessForm({ result, onSubmit }: GuessFormProps) {
         <input
           type="number"
           step="0.1"
-          min="0"
+          min="1"
           max="10"
-          className={`${inputBase} [appearance:textfield]`}
-          placeholder="MAL score 0-10 (optional)"
+          maxLength={5}
+          className={`${inputBase} [appearance:textfield] ${ratingError ? 'ring-rose-400/60' : ''}`}
+          placeholder="MAL score 1-10 (optional)"
           value={rating}
           disabled={revealed}
-          onChange={(e) => setRating(e.target.value)}
+          onChange={(e) => {
+            setRating(e.target.value)
+            if (ratingError) setRatingError(false)
+          }}
+          onBlur={(e) => setRatingError(!isRatingValid(e.target.value))}
         />
+        {ratingError && (
+          <p className="mt-1.5 text-[11px] text-rose-300/80">
+            Enter a score from 1 to 10, or leave it blank.
+          </p>
+        )}
       </div>
 
       {!revealed && (

@@ -8,8 +8,21 @@ export const POINTS = {
   bonus: 1,
 } as const
 
-/** Tolerance for the bonus MAL-score guess (0-10 scale). */
-export const RATING_TOLERANCE = 1.0
+/** Tolerance for the bonus MAL-score guess: correct only within ±0.4 of the
+ *  true rating on the 1–10 scale. */
+export const RATING_TOLERANCE = 0.4
+
+/**
+ * Validate a bonus-rating input: blank (skipped) or a number in the 1–10
+ * range. Out-of-range or non-numeric entries are rejected so the player must
+ * correct them before submitting.
+ */
+export function isRatingValid(raw: string): boolean {
+  const trimmed = raw.trim()
+  if (trimmed === '') return true
+  const n = Number.parseFloat(trimmed)
+  return Number.isFinite(n) && n >= 1 && n <= 10
+}
 
 export interface GuessInput {
   name: string

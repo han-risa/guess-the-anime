@@ -13,6 +13,34 @@ character, the anime they appear in, and take a swing at its rating.
 
 Character and anime data is pulled live from the [Kitsu](https://kitsu.io) API.
 
+## Dev Log
+
+A running log of what's been uploaded and patched. Also browsable live at
+[guessanime.hanrisa.my.id/devlog](https://guessanime.hanrisa.my.id/devlog).
+
+### Unreleased — Jul 14, 2026
+- **Added:** In-app Dev Log page at `/devlog` (mirrored here).
+- **Fixed:** Rating input now forced to 1–10 or blank — no more silently clamped values.
+- **Improved:** Bonus rating guess scores only within ±0.4 of the true Kitsu score.
+- **Improved:** Character images preloaded via a 4-deep buffer refilled every 2.5s (respects Kitsu rate limits).
+
+### v1.0 — Core game — Jul 13, 2026
+- **Added:** Endless mode and Fixed 10-round sprint.
+- **Added:** Live character & anime data from the Kitsu API.
+- **Added:** Fuzzy name/title matching with a bonus rating guess.
+- **Added:** Persistent best score and lifetime rounds (localStorage).
+- **Added:** Offline seed character fallback when the API is unreachable.
+
+### perf — Load-time pass — Jul 14, 2026
+- **Improved:** Non-critical fonts (Clash Display, Plus Jakarta Sans) load deferred/non-blocking.
+- **Improved:** Framer Motion tree-shaken via LazyMotion.
+- **Added:** Vercel immutable cache headers for hashed assets.
+
+### feat — SEO & metadata — Jul 14, 2026
+- **Added:** Open Graph, Twitter, and canonical meta tags → guessanime.hanrisa.my.id.
+- **Added:** robots.txt.
+- **Added:** Developer credit link to Han-Risa (hanrisa.my.id).
+
 ## Tech stack
 
 - [Vite](https://vite.dev) + [React](https://react.dev) + TypeScript

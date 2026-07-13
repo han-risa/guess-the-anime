@@ -8,6 +8,14 @@ import { usePersistentStats } from './usePersistentStats'
 const SNAPSHOT_KEY = 'guess-the-anime:game'
 export const ROUNDS_PER_GAME = 10
 
+/** Keep a few upcoming rounds pre-fetched so advancing never waits on a cold
+ *  fetch. Kitsu rate-limits, so we top the buffer up slowly rather than all at
+ *  once. */
+const BUFFER_TARGET = 4
+/** Refill cadence: at most one Kitsu request every ~2.5s, well under any
+ *  per-second quota, to avoid 429s. */
+const REFILL_INTERVAL_MS = 2500
+
 export type RoundPhase = 'loading' | 'guessing' | 'revealed'
 
 interface GameSnapshot {
@@ -56,6 +64,12 @@ export function useGame() {
   const [game, setGame] = useState<GameSnapshot>(readSnapshot)
   const [error, setError] = useState<string | null>(null)
   const didInit = useRef(false)
+  /** Upcoming rounds, pre-fetched and image-warmed, drained by `advance()`. */
+  const bufferRef = useRef<RoundData[]>([])
+  /** The single in-flight buffer fetch (we never run more than one at a time). */
+  const inflightRef = useRef<Promise<RoundData> | null>(null)
+  /** Interval id for the paced buffer refill. */
+  const refillTimer = useRef<ReturnType<typeof setInterval> | null>(null)
 
   // Persist the live game snapshot so reloads resume in-place.
   useEffect(() => {
@@ -66,22 +80,76 @@ export function useGame() {
     }
   }, [game])
 
-  const loadRound = useCallback(async () => {
-    setError(null)
-    setGame((g) => ({ ...g, phase: 'loading', revealed: null }))
+  // Warm a portrait in the browser cache so the round paints instantly when shown.
+  const warmImage = (url: string) => {
+    if (!url) return
+    const img = new Image()
+    img.src = url
+  }
+
+  // Fetch one round into the buffer if there's room and nothing is in flight.
+  // Driven by a timer, so requests are naturally spaced ~REFILL_INTERVAL_MS apart.
+  const tryFill = useCallback(() => {
+    if (inflightRef.current || bufferRef.current.length >= BUFFER_TARGET) return
+    const p = fetchRound()
+    inflightRef.current = p
+    p.then((round) => {
+      bufferRef.current.push(round)
+      warmImage(round.imageUrl)
+    })
+      .catch(() => {
+        // Leave the buffer as-is; the next tick retries.
+      })
+      .finally(() => {
+        inflightRef.current = null
+      })
+  }, [])
+
+  const applyRound = useCallback((round: RoundData) => {
+    setGame((g) => ({ ...g, round, phase: 'guessing', revealed: null, isFallback: false }))
+  }, [])
+
+  // Fetch a fresh round (first round, or fallback when the buffer is empty).
+  // Returns null on failure so the caller can serve a seed character.
+  const loadFresh = useCallback(async (): Promise<RoundData | null> => {
     try {
-      const round = await fetchRound()
-      setGame((g) => ({ ...g, round, phase: 'guessing', isFallback: false }))
+      return await fetchRound()
     } catch {
-      // API unreachable (e.g. MyAnimeList is flaky): serve a seed character
-      // so the game never hard-fails. Surface a subtle offline notice.
-      setGame((g) => ({ ...g, round: getSeedRound(), phase: 'guessing', isFallback: true }))
-      setError('Live data is unavailable — showing an offline character.')
+      return null
     }
   }, [])
 
+  const loadRound = useCallback(async () => {
+    setError(null)
+    setGame((g) => ({ ...g, phase: 'loading', revealed: null }))
+    const round = await loadFresh()
+    if (round) {
+      applyRound(round)
+    } else {
+      // API unreachable: serve a seed character so the game never hard-fails.
+      setGame((g) => ({ ...g, round: getSeedRound(), phase: 'guessing', isFallback: true }))
+      setError('Live data is unavailable — showing an offline character.')
+    }
+  }, [applyRound, loadFresh])
+
+  // Keep the buffer topped up with a single paced request stream while playing.
+  // One request every REFILL_INTERVAL_MS — never a burst — so we stay under
+  // Kitsu's per-second quota and avoid 429s. React manages StrictMode safely.
+  useEffect(() => {
+    if (game.status !== 'playing') return
+    const id = setInterval(tryFill, REFILL_INTERVAL_MS)
+    refillTimer.current = id
+    return () => {
+      clearInterval(id)
+      refillTimer.current = null
+      bufferRef.current = []
+      inflightRef.current = null
+    }
+  }, [game.status, tryFill])
+
   // Resume: if we restored a mid-game state that has no character yet, fetch one.
-  // Guarded so React StrictMode's double-invoke doesn't double-fetch.
+  // The refill effect above starts filling the buffer. Guarded so React
+  // StrictMode's double-invoke doesn't double-fetch.
   useEffect(() => {
     if (didInit.current) return
     didInit.current = true
@@ -94,6 +162,8 @@ export function useGame() {
   const startGame = useCallback(
     (mode: GameMode) => {
       setError(null)
+      bufferRef.current = []
+      inflightRef.current = null
       setGame({ ...initialState, mode, status: 'playing' })
       void loadRound()
     },
@@ -122,13 +192,27 @@ export function useGame() {
     setGame((g) => ({ ...g, status: 'results', isNewBest }))
   }, [game, stats, recordBest, addRounds])
 
-  const advance = useCallback(() => {
+  const advance = useCallback(async () => {
     if (game.mode === 'fixed' && game.roundsPlayed >= ROUNDS_PER_GAME) {
       endGame()
-    } else {
-      void loadRound()
+      return
     }
-  }, [game, loadRound, endGame])
+    // Prefer a buffered round for an instant transition (its image is warmed).
+    const buffered = bufferRef.current.shift()
+    if (buffered) {
+      applyRound(buffered)
+      return
+    }
+    // Buffer empty (e.g. before the first refill landed): fetch fresh.
+    setGame((g) => ({ ...g, phase: 'loading', revealed: null }))
+    const round = await loadFresh()
+    if (round) {
+      applyRound(round)
+    } else {
+      setGame((g) => ({ ...g, round: getSeedRound(), phase: 'guessing', isFallback: true }))
+      setError('Live data is unavailable — showing an offline character.')
+    }
+  }, [game, endGame, applyRound, loadFresh])
 
   const changeMode = useCallback(() => {
     setError(null)

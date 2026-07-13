@@ -1,8 +1,10 @@
 import { m } from 'framer-motion'
+import { Link } from 'react-router-dom'
 
 /**
- * Subtle page footer crediting the developer and the data source (Kitsu).
- * Sits at the bottom of every screen; the Kitsu link opens in a new tab.
+ * Subtle page footer crediting the developer and the data source (Kitsu),
+ * plus an internal link to the Dev Log. Sits at the bottom of every screen;
+ * external links open in a new tab.
  */
 export default function CreditFooter() {
   return (
@@ -25,8 +27,14 @@ export default function CreditFooter() {
               Han-Risa
             </a>
           </span>
-          <span className="flex items-center gap-1.5">
-            Data by{' '}
+          <span className="flex items-center gap-3">
+            <Link
+              to="/devlog"
+              className="font-medium text-white/70 underline-offset-4 transition-colors duration-300 hover:text-violet-200 hover:underline"
+            >
+              Dev log
+            </Link>
+            <span className="text-white/20">·</span>
             <a
               href="https://kitsu.io"
               target="_blank"

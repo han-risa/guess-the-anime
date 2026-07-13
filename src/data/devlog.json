@@ -1,0 +1,41 @@
+[
+  {
+    "version": "Unreleased",
+    "date": "2026-07-14",
+    "items": [
+      { "kind": "added", "text": "In-app Dev Log page at /devlog (mirrored in README)." },
+      { "kind": "fixed", "text": "Rating input now forced to 1–10 or blank — no more silently clamped values." },
+      { "kind": "improved", "text": "Bonus rating guess scores only within ±0.4 of the true Kitsu score." },
+      { "kind": "improved", "text": "Character images preloaded via a 4-deep buffer refilled every 2.5s (respects Kitsu rate limits)." }
+    ]
+  },
+  {
+    "version": "v1.0 — Core game",
+    "date": "2026-07-13",
+    "items": [
+      { "kind": "added", "text": "Endless mode and Fixed 10-round sprint." },
+      { "kind": "added", "text": "Live character & anime data from the Kitsu API." },
+      { "kind": "added", "text": "Fuzzy name/title matching with a bonus rating guess." },
+      { "kind": "added", "text": "Persistent best score and lifetime rounds (localStorage)." },
+      { "kind": "added", "text": "Offline seed character fallback when the API is unreachable." }
+    ]
+  },
+  {
+    "version": "perf — Load-time pass",
+    "date": "2026-07-14",
+    "items": [
+      { "kind": "improved", "text": "Non-critical fonts (Clash Display, Plus Jakarta Sans) load deferred/non-blocking." },
+      { "kind": "improved", "text": "Framer Motion tree-shaken via LazyMotion." },
+      { "kind": "added", "text": "Vercel immutable cache headers for hashed assets." }
+    ]
+  },
+  {
+    "version": "feat — SEO & metadata",
+    "date": "2026-07-14",
+    "items": [
+      { "kind": "added", "text": "Open Graph, Twitter, and canonical meta tags → guessanime.hanrisa.my.id." },
+      { "kind": "added", "text": "robots.txt." },
+      { "kind": "added", "text": "Developer credit link to Han-Risa (hanrisa.my.id)." }
+    ]
+  }
+]
