@@ -1,32 +1,43 @@
-# React + TypeScript + Vite
+# Guess the Anime
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+🌐 **Live site:** [guessanime.hanrisa.my.id](https://guessanime.hanrisa.my.id)
 
-Currently, two official plugins are available:
+A portrait quiz for anime fans. You're shown a character; you name the
+character, the anime they appear in, and take a swing at its rating.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How to play
 
-## React Compiler
+- **Endless mode** — keep going as long as you like; the runs never stop.
+- **Fixed 10-round sprint** — a tight ten-question run to test how deep your
+  watchlist really goes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Character and anime data is pulled live from the [Kitsu](https://kitsu.io) API.
 
-## Expanding the Oxlint configuration
+## Tech stack
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- [Vite](https://vite.dev) + [React](https://react.dev) + TypeScript
+- [Tailwind CSS](https://tailwindcss.com) v4
+- [Framer Motion](https://www.framer.com/motion/) for animation
+- [Kitsu API](https://kitsu.docs.apiary.io/) for anime & character data
+- Deployed on [Vercel](https://vercel.com)
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Getting started
+
+```bash
+# install dependencies
+npm install
+
+# start the dev server
+npm run dev
+
+# type-check, lint, and build for production
+npm run build
+
+# preview the production build
+npm run preview
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Credits
+
+- **Data** by [Kitsu](https://kitsu.io)
+- **Developed by** [Han-Risa](https://hanrisa.my.id)

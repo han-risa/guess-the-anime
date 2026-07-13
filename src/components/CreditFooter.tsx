@@ -16,7 +16,14 @@ export default function CreditFooter() {
         <div className="flex flex-col items-center justify-between gap-2 text-[12px] tracking-wide text-white/40 sm:flex-row">
           <span>
             Developed by{' '}
-            <span className="font-medium text-white/70">Han-Risa</span>
+            <a
+              href="https://hanrisa.my.id"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-white/70 underline-offset-4 transition-colors duration-300 hover:text-violet-200 hover:underline"
+            >
+              Han-Risa
+            </a>
           </span>
           <span className="flex items-center gap-1.5">
             Data by{' '}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://guessanime.hanrisa.my.id/sitemap.xml
