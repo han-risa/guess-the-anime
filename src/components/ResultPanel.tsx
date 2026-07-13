@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import type { ReactNode } from 'react'
 import type { RoundData, RoundResult } from '../api/types'
 
@@ -26,7 +26,7 @@ function Field({
         : 'text-rose-300 ring-rose-300/25'
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1], delay }}
@@ -41,7 +41,7 @@ function Field({
         </span>
       </div>
       <div className="mt-1 text-[15px] text-white/90">{answer}</div>
-    </motion.div>
+    </m.div>
   )
 }
 

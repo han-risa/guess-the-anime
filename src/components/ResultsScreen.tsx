@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import type { GameMode, RoundResult } from '../api/types'
 import type { LifetimeStats } from '../hooks/usePersistentStats'
 import GlassCard from './GlassCard'
@@ -26,7 +26,7 @@ function Stat({
   delay: number
 }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1], delay }}
@@ -39,7 +39,7 @@ function Stat({
         {value}
       </div>
       {sub && <div className="text-[12px] text-white/45">{sub}</div>}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -65,7 +65,7 @@ export default function ResultsScreen({
   return (
     <div className="mx-auto flex min-h-[100dvh] w-full max-w-3xl flex-col items-center justify-center px-4 py-12">
       <GlassCard className="w-full" innerClassName="p-8 sm:p-10">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.32, 0.72, 0, 1] }}
@@ -85,7 +85,7 @@ export default function ResultsScreen({
           <div className="mt-2 text-[14px] text-white/45">
             over {roundsPlayed} round{roundsPlayed === 1 ? '' : 's'}
           </div>
-        </motion.div>
+        </m.div>
 
         <div className="mt-10 grid grid-cols-3 gap-3">
           <Stat label="Name" value={pct(nameHits)} sub={`${nameHits}/${total}`} delay={0.1} />
@@ -99,7 +99,7 @@ export default function ResultsScreen({
         </div>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <motion.button
+          <m.button
             type="button"
             onClick={onPlayAgain}
             whileTap={{ scale: 0.98 }}
@@ -112,7 +112,7 @@ export default function ResultsScreen({
                 <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
-          </motion.button>
+          </m.button>
           <button
             type="button"
             onClick={onChangeMode}

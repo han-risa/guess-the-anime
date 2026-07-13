@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useState, type FormEvent } from 'react'
 import type { RoundResult } from '../api/types'
 
@@ -79,7 +79,7 @@ export default function GuessForm({ result, onSubmit }: GuessFormProps) {
       </div>
 
       {!revealed && (
-        <motion.button
+        <m.button
           type="submit"
           whileHover={{ scale: 1.0 }}
           whileTap={{ scale: 0.98 }}
@@ -92,7 +92,7 @@ export default function GuessForm({ result, onSubmit }: GuessFormProps) {
               <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
-        </motion.button>
+        </m.button>
       )}
     </form>
   )

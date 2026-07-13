@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import GlassCard from './GlassCard'
 
 interface ModeSelectProps {
@@ -34,7 +34,7 @@ export default function ModeSelect({
 }: ModeSelectProps) {
   return (
     <div className="mx-auto flex min-h-[100dvh] w-full max-w-3xl flex-col items-center justify-center px-4 py-12">
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.32, 0.72, 0, 1] }}
@@ -54,7 +54,7 @@ export default function ModeSelect({
           A portrait appears. Name the character, the anime, and take a swing
           at its rating. How deep is your watchlist?
         </p>
-      </motion.div>
+      </m.div>
 
       <div className="mt-12 grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
         {MODES.map((mode, i) => (

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 
 /**
  * Fixed, full-bleed "Ethereal Glass" backdrop: OLED black with slow-drifting
@@ -9,7 +9,7 @@ export default function Background() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-ink">
       {/* Glow orbs */}
-      <motion.div
+      <m.div
         aria-hidden
         className="absolute -left-32 -top-40 h-[42rem] w-[42rem] rounded-full"
         style={{
@@ -20,7 +20,7 @@ export default function Background() {
         animate={{ x: [0, 40, -20, 0], y: [0, 30, -10, 0] }}
         transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
       />
-      <motion.div
+      <m.div
         aria-hidden
         className="absolute -right-40 top-1/4 h-[38rem] w-[38rem] rounded-full"
         style={{
@@ -31,7 +31,7 @@ export default function Background() {
         animate={{ x: [0, -30, 20, 0], y: [0, -20, 25, 0] }}
         transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
       />
-      <motion.div
+      <m.div
         aria-hidden
         className="absolute bottom-[-12rem] left-1/3 h-[40rem] w-[40rem] rounded-full"
         style={{

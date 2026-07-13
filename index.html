@@ -4,11 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://kitsu.io" crossorigin />
+    <!-- Fonts: non-render-blocking; trimmed to the 4 weights actually used (Clash Display 600, Plus Jakarta Sans 400/500/600) -->
     <link
-      href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=plus-jakarta-sans@400,500,600,700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://api.fontshare.com/v2/css?f[]=clash-display@600&f[]=plus-jakarta-sans@400,500,600&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://api.fontshare.com/v2/css?f[]=clash-display@600&f[]=plus-jakarta-sans@400,500,600&display=swap"
+      />
+    </noscript>
     <title>Guess the Anime — Character Quiz</title>
   </head>
   <body>

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useGame, type RoundPhase } from '../hooks/useGame'
 import Background from './Background'
 import CharacterCard from './CharacterCard'
@@ -42,7 +42,7 @@ function ActionButton({
     )
   }
   return (
-    <motion.button
+    <m.button
       type="button"
       onClick={onClick}
       whileTap={{ scale: 0.98 }}
@@ -55,7 +55,7 @@ function ActionButton({
           <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
-    </motion.button>
+    </m.button>
   )
 }
 

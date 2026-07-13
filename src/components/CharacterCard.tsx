@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useState } from 'react'
 
 interface CharacterCardProps {
@@ -32,10 +32,12 @@ export default function CharacterCard({
           </p>
         </div>
       ) : (
-        <motion.img
+        <m.img
           key={imageUrl}
           src={imageUrl}
           alt={`Character portrait${name ? `: ${name}` : ''}`}
+          fetchPriority="high"
+          decoding="async"
           onLoad={() => setStatus('loaded')}
           onError={() => setStatus('error')}
           initial={{ opacity: 0, scale: 1.04 }}
